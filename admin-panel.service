@@ -1,0 +1,29 @@
+[Unit]
+Description=Admin Panel НТИ (филиал) СКФУ
+Documentation=https://github.com/your-repo/admin-panel
+After=network.target postgresql.service
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/admin-panel
+Environment="NODE_ENV=production"
+EnvironmentFile=/opt/admin-panel/.env
+ExecStart=/usr/bin/node /opt/admin-panel/.next/standalone/server.js
+ExecStartPre=/opt/admin-panel/node_modules/.bin/prisma migrate deploy
+ExecStartPre=/opt/admin-panel/node_modules/.bin/prisma db seed
+Restart=on-failure
+RestartSec=10
+StandardOutput=syslog
+StandardError=syslog
+SyslogIdentifier=admin-panel
+
+# Безопасность
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/admin-panel
+
+[Install]
+WantedBy=multi-user.target

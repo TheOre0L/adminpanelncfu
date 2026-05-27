@@ -1,0 +1,5 @@
+<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect class="bg" width="40" height="40" rx="8" fill="currentColor" style="color: var(--primary)"/>
+  <path d="M22.5 11H30.5C33.5 11 36 13.5 36 16.5V24H32.5V16.5C32.5 16.4 32.5 16.3 32.49 16.2L25.1 24C25.13 24 25.15 24 25.18 24H32.5V27.5H25.18C22.18 27.5 19.5 24.87 19.5 21.87V14.5H22.5V21.87C22.5 22 22.51 22.14 22.53 22.28L30.5 14.5H22.5V11Z" fill="white"/>
+  <path d="M14.5 26.5L3 14.5H7.5L14.4 22.3V14.5H17.9V25.6C17.9 27.3 15.7 28.1 14.5 26.5Z" fill="white"/>
+</svg>

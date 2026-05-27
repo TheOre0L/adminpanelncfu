@@ -1,0 +1,56 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  login        String   @unique
+  password     String
+  lastName     String   @map("last_name")
+  firstName    String   @map("first_name")
+  middleName   String?  @map("middle_name")
+  position     String
+  phone        String?
+  role         Role     @default(VIEWER)
+  memoPrefix   String?  @map("memo_prefix")   // Префикс номера СЗ (например, "9-22")
+  memoCounter  Int      @default(1) @map("memo_counter") // Счётчик СЗ сотрудника
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  memos Memo[]
+
+  @@map("users")
+}
+
+enum Role {
+  ADMIN     // Админ
+  EMPLOYEE  // Сотрудник
+  VIEWER    // Наблюдатель
+}
+
+model Memo {
+  id                String   @id @default(cuid())
+  memoNumber        String?  @map("memo_number")   // Полный номер СЗ (например, "9-22/1")
+  recipientPosition String   @map("recipient_position")
+  recipientFIO      String   @map("recipient_fio")
+  recipientName     String   @map("recipient_name")
+  senderLastName    String   @map("sender_last_name")
+  senderFirstName   String   @map("sender_first_name")
+  senderMiddleName  String?  @map("sender_middle_name")
+  senderPosition    String   @map("sender_position")
+  phone             String?
+  requestText       String   @map("request_text")
+  generatedText     String?  @map("generated_text")
+  usedAI            Boolean  @default(false) @map("used_ai")
+  createdAt         DateTime @default(now()) @map("created_at")
+
+  author   User   @relation(fields: [authorId], references: [id])
+  authorId String @map("author_id")
+
+  @@map("memos")
+}
